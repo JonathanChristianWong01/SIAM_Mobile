@@ -1,0 +1,45 @@
+name: siam_mobile
+description: >-
+  SIAM Mobile - Sistem interaksi pembelajaran berpusat pada kelas.
+  Dua dashboard (Mahasiswa & Dosen) dengan jadwal real-time, presensi,
+  izin/banding, materi, tugas individu & kelompok, gradebook, note,
+  scanner PDF, keuangan UKT, KRS/KHS, dan notifikasi.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  collection: ^1.18.0
+
+  # (state management: InheritedNotifier buatan sendiri, lihat lib/core/store_scope.dart)
+
+  # Persistensi lokal (pengganti localStorage pada prototipe HTML)
+  shared_preferences: ^2.3.2
+
+  # Kamera & galeri (scanner dokumen / foto)
+  image_picker: ^1.1.2
+
+  # Generator & pencetak PDF (scanner -> PDF, KRS/KHS, rekap)
+  pdf: ^3.11.1
+  printing: ^5.13.2
+
+  # Rekam suara untuk Note
+  record: ^6.2.1
+  just_audio: ^0.9.40
+  path_provider: ^2.1.4
+
+  # Tautan Zoom / ekstemal
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
