@@ -253,21 +253,40 @@ class AttendanceCenterPage extends StatelessWidget {
             ),
           ]),
 
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.only(bottom: 60),
-            child: DefaultTabController.of(context).index == 1
-                ? FloatingActionButton.extended(
-              onPressed: () => _ajukanIzin(ctx, store, u.id),
-              icon: const Icon(Icons.add),
-              label: const Text('Ajukan izin'),
-            )
-                : DefaultTabController.of(context).index == 2
-                ? FloatingActionButton.extended(
-              onPressed: () => _ajukanBanding(ctx, store, u.id),
-              icon: const Icon(Icons.gavel),
-              label: const Text('Ajukan banding'),
-            )
-                : null,
+          // Builder menyediakan context yang berada DI DALAM
+          // DefaultTabController. AnimatedBuilder memperbarui FAB ketika tab
+          // berubah, tanpa memanggil DefaultTabController.of(context) dari
+          // context AttendanceCenterPage yang berada di luarnya.
+          floatingActionButton: Builder(
+            builder: (tabContext) {
+              final tabs = DefaultTabController.of(tabContext);
+              return AnimatedBuilder(
+                animation: tabs,
+                builder: (context, _) {
+                  if (tabs.index == 1) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 60),
+                      child: FloatingActionButton.extended(
+                        onPressed: () => _ajukanIzin(ctx, store, u.id),
+                        icon: const Icon(Icons.add),
+                        label: const Text('Ajukan izin'),
+                      ),
+                    );
+                  }
+                  if (tabs.index == 2) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 60),
+                      child: FloatingActionButton.extended(
+                        onPressed: () => _ajukanBanding(ctx, store, u.id),
+                        icon: const Icon(Icons.gavel),
+                        label: const Text('Ajukan banding'),
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              );
+            },
           ),
         ),
       );
