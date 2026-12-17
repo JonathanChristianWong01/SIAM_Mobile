@@ -63,7 +63,7 @@ class ProfileScreen extends StatelessWidget {
             child: Column(children: [
               if (mahasiswa && !dosenMode)
                 ListTile(
-                  leading: const Icon(Icons.co_present, color: Color(0xFF7C3AED)),
+                  leading: const Icon(Icons.co_present, color: Color(0xFF6D4FC2)),
                   title: const Text('Masuk siam dosen',
                       style: TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: const Text(
@@ -93,9 +93,9 @@ class ProfileScreen extends StatelessWidget {
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Icon(Icons.logout, color: Color(0xFFDC2626)),
+                leading: const Icon(Icons.logout, color: Color(0xFFBC3B2E)),
                 title:
-                const Text('Keluar', style: TextStyle(color: Color(0xFFDC2626))),
+                const Text('Keluar', style: TextStyle(color: Color(0xFFBC3B2E))),
                 onTap: () async {
                   final ok = await showConfirm(ctx,
                       title: 'Keluar akun?',
@@ -123,6 +123,7 @@ class ProfileScreen extends StatelessWidget {
     });
   }
 }
+
 
 class _StatsRow extends StatelessWidget {
   final String userId;

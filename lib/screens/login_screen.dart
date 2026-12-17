@@ -7,6 +7,7 @@ import '../core/store_scope.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../widgets/common.dart';
+import 'app_creators_page.dart';
 
 // Logo di-embed di file ini supaya tidak bergantung pada path asset/manifest.
 const _universitasMuliaLogoBase64 = <String>[
@@ -1512,6 +1513,23 @@ class _BrandPanel extends StatelessWidget {
             ),
             const Positioned.fill(
               child: CustomPaint(painter: _DotGridPainter()),
+            ),
+            Positioned(
+              top: 4,
+              right: 18,
+              child: IconButton(
+                tooltip: 'Pembuat APK',
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Icons.groups_outlined),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AppCreatorsPage(),
+                  ),
+                ),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 26, 28, 24),
