@@ -193,7 +193,7 @@ class _HariSection extends StatelessWidget {
               ]),
             ),
           );
-        }).toList(),
+        }),
     ]);
   }
 }

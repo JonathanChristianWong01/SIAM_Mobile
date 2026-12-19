@@ -120,20 +120,32 @@ void main() {
     );
   });
 
-  test('Cold start selalu dibuka dari layar Masuk (sesi tidak dipulihkan)',
-          () async {
+  testWidgets('Sesi tersimpan dipulihkan setelah cold start',
+      (WidgetTester tester) async {
         SharedPreferences.setMockInitialValues({});
         final store = SiamStore();
         await store.init();
         store.login('2410511001', 'mhs123');
         expect(store.currentUser, isNotNull);
 
-        // Simulasikan aplikasi ditutup lalu dibuka lagi: instance store baru
-        // membaca prefs yang sama - wajib tetap berada di layar Masuk.
         final store2 = SiamStore();
         await store2.init();
-        expect(store2.currentUser, isNull);
+        expect(store2.currentUser?.username, '2410511001');
         expect(store2.activeRole, Role.mahasiswa);
+
+        await tester.pumpWidget(SiamApp(store: store2));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.text('Jadwal real-time'), findsOneWidget);
+        expect(find.text('AKUN DEMO'), findsNothing);
+
+        store2.logout();
+        await tester.pump();
+        expect(store2.currentUser, isNull);
+        expect(find.text('AKUN DEMO'), findsOneWidget);
+        expect(
+          (await SharedPreferences.getInstance()).getString('siam_session_v1'),
+          isNull,
+        );
       });
 
   testWidgets('Kartu jadwal real-time tidak overflow di layar sempit 320px',

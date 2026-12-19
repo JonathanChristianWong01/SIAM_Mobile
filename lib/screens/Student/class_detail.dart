@@ -42,7 +42,7 @@ class ClassDetailPage extends StatelessWidget {
                     style: TextStyle(fontSize: 11, color: scheme.outline, fontWeight: FontWeight.normal)),
               ],
             ),
-            bottom: TabBar(tabs: const [
+            bottom: const TabBar(tabs: [
               Tab(text: 'Kursus'),
               Tab(text: 'Peserta'),
               Tab(text: 'Nilai'),
@@ -164,7 +164,7 @@ class _KursusTab extends StatelessWidget {
                         builder: (_) => AssignmentDetailPage(assignmentId: a.id))),
               ),
             );
-          }).toList(),
+          }),
 
         const SectionHeader('Catatan saya di kelas ini'),
         Builder(builder: (ctx) {
@@ -275,8 +275,8 @@ class _NilaiTab extends StatelessWidget {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Nilai akhir (terbobot RPS)',
-                    style: const TextStyle(
+                const Text('Nilai akhir (terbobot RPS)',
+                    style: TextStyle(
                         color: Color(0xD9FFFFFF),
                         fontSize: 12,
                         letterSpacing: 0.2)),

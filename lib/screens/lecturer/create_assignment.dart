@@ -43,8 +43,9 @@ class _CreateAssignmentPageState extends State<CreateAssignmentPage> {
       firstDate: DateTime.now().subtract(const Duration(days: 1)),
       lastDate: DateTime.now().add(const Duration(days: 365)),
     );
-    if (d == null) return;
+    if (d == null || !mounted) return;
     final t = await showTimePicker(context: context, initialTime: _waktu);
+    if (!mounted) return;
     setState(() {
       _waktu = t ?? _waktu;
       _tenggat = DateTime(d.year, d.month, d.day, _waktu.hour, _waktu.minute);

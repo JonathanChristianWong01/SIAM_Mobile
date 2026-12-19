@@ -210,7 +210,7 @@ class _SubmissionCardState extends State<_SubmissionCard> {
                                 : const Color(0xFFBC3B2E))),
                 ]),
               );
-            }).toList(),
+            }),
             Text('dScore = max(0, dasar - selisih kontribusi < ideal), 2 desimal.',
                 style: TextStyle(fontSize: 10, color: scheme.outline)),
           ],

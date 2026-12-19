@@ -124,7 +124,7 @@ class LecturerHomePage extends StatelessWidget {
                           builder: (_) =>
                               LecturerClassPage(classroomId: k.id))),
                 );
-              }).toList(),
+              }),
 
             // Jadwal mengajar hari ini (usulan blueprint)
             const SectionHeader('Jadwal mengajar terdekat'),
@@ -137,7 +137,7 @@ class LecturerHomePage extends StatelessWidget {
                       s.mulai.isBefore(now.add(const Duration(days: 14)))) {
                     final chip = isSameDay(s.mulai, now)
                         ? 'Hari ini'
-                        : '${kNamaHari[s.mulai.weekday]}';
+                        : kNamaHari[s.mulai.weekday];
                     items.add((s: s, k: k, chip: chip));
                     if (items.length >= 4) break;
                   }

@@ -107,16 +107,16 @@ ThemeData buildAppTheme() {
     ),
 
     // ---- AppBar menyatu dengan latar (seamless) -------------------------
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: SIAM.bg,
       foregroundColor: SIAM.ink,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: const TextStyle(
+      titleTextStyle: TextStyle(
           fontSize: 16.5, fontWeight: FontWeight.w800, color: SIAM.ink),
-      iconTheme: const IconThemeData(color: SIAM.ink, size: 22),
+      iconTheme: IconThemeData(color: SIAM.ink, size: 22),
       systemOverlayStyle: SystemUiOverlayStyle.dark,
     ),
 
@@ -291,12 +291,12 @@ ThemeData buildAppTheme() {
       linearTrackColor: SIAM.track,
       linearMinHeight: 6,
     ),
-    listTileTheme: ListTileThemeData(
+    listTileTheme: const ListTileThemeData(
       iconColor: SIAM.inkSub,
-      titleTextStyle: const TextStyle(
+      titleTextStyle: TextStyle(
           fontSize: 14, fontWeight: FontWeight.w600, color: SIAM.ink),
       subtitleTextStyle:
-      const TextStyle(fontSize: 12.5, color: SIAM.inkSub, height: 1.35),
+      TextStyle(fontSize: 12.5, color: SIAM.inkSub, height: 1.35),
       horizontalTitleGap: 12,
     ),
     expansionTileTheme: const ExpansionTileThemeData(

@@ -67,12 +67,14 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
       } else {
         picked = await _picker.pickMultiImage(imageQuality: 92);
       }
-      if (picked.isEmpty) return;
+      if (!mounted || picked.isEmpty) return;
       final dir = await ensureDir('scans');
+      if (!mounted) return;
       for (final f in picked) {
         if (_pages.length >= maxScannerPages) break;
         // Business Rules (slide 7): batas ukuran lampiran per halaman.
         final len = await f.length();
+        if (!mounted) return;
         if (len > maxScanPageBytes) {
           toast(context,
               'Halaman ${f.name} melebihi batas ukuran '
@@ -83,9 +85,11 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
         final name =
             'hal_${DateTime.now().millisecondsSinceEpoch}_${f.name.split('.').first}.jpg';
         final saved = await File(f.path).copy('${dir.path}/$name');
+        if (!mounted) return;
         setState(() => _pages.add(_ScanPage(saved.path)));
       }
     } catch (e) {
+      if (!mounted) return;
       toast(context, 'Gagal menambah halaman: $e', error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -137,7 +141,7 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: ColorFiltered(
-                  colorFilter: colorFilterFor(p.filter) ?? ColorFilter.matrix(<double>[
+                  colorFilter: colorFilterFor(p.filter) ?? const ColorFilter.matrix(<double>[
                     1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0,
                   ]),
                   child: Transform.rotate(
@@ -203,18 +207,23 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
     setState(() => _busy = true);
     try {
       final bytes = await _buildPdf();
+      if (!mounted) return;
       // simpan salinan permanen (storage privat demo) - sekaligus menjadi
       // fallback "diunduh" bila share sheet tidak tersedia (slide 7)
       final dir = await ensureDir('scans');
+      if (!mounted) return;
       final name = '${_namaDokumen.replaceAll(' ', '_')}.pdf';
       await File('${dir.path}/$name').writeAsBytes(bytes);
+      if (!mounted) return;
       try {
         await Printing.sharePdf(bytes: bytes, filename: name);
       } catch (_) {
+        if (!mounted) return;
         toast(context,
             'Share sheet tidak tersedia - PDF tersimpan sebagai salinan di folder pemindaian.');
       }
     } catch (e) {
+      if (!mounted) return;
       toast(context, 'Gagal membuat PDF: $e', error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -242,6 +251,7 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
       store.upsertDoc(doc);
       if (mounted) toast(context, 'Dokumen tersimpan (${_pages.length} halaman).');
     } catch (e) {
+      if (!mounted) return;
       toast(context, 'Gagal menyimpan: $e', error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -503,7 +513,7 @@ class _ScannerCenterPageState extends State<ScannerCenterPage> {
                           borderRadius: BorderRadius.circular(11),
                           child: ColorFiltered(
                             colorFilter: colorFilterFor(p.filter) ??
-                                ColorFilter.matrix(<double>[
+                                const ColorFilter.matrix(<double>[
                                   1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0,
                                   0, 0, 0, 0, 0, 1, 0,
                                 ]),

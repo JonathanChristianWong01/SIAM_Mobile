@@ -189,6 +189,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
   Future<void> _toggleRecord() async {
     if (_recording) {
       final path = await _audio.stopRecording();
+      if (!mounted) return;
       _recTimer?.cancel();
       setState(() {
         _recording = false;
@@ -203,6 +204,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
     } else {
       final path = await _audio.startRecording(
           'note_${_note.id}_${DateTime.now().millisecondsSinceEpoch}');
+      if (!mounted) return;
       if (path == null) {
         toast(context, 'Tidak bisa merekam - periksa izin mikrofon.', error: true);
         return;
@@ -222,9 +224,11 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
     if (path == null) return;
     if (_playing) {
       await _audio.stopPlayback();
+      if (!mounted) return;
       setState(() => _playing = false);
     } else {
       final ok = await _audio.play(path);
+      if (!mounted) return;
       setState(() => _playing = ok);
       if (!ok) toast(context, 'Berkas audio tidak dapat diputar.', error: true);
     }
@@ -249,6 +253,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
         ),
       ),
     );
+    if (!context.mounted) return;
     if (result != null) {
       setState(() => _note.gambarPath = result);
       _scheduleSave();
@@ -264,9 +269,9 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
     final doc = pw.Document(title: _note.judul);
     final children = <pw.Widget>[
       pw.Text('SIAM Mobile - Catatan Kuliah',
-          style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
+          style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
       pw.SizedBox(height: 4),
-      pw.Text(_note.judul, style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
+      pw.Text(_note.judul, style: const pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
       pw.SizedBox(height: 2),
       pw.Text('${course?.nama ?? ''} • ${formatDatePanjang(DateTime.now())}',
           style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),

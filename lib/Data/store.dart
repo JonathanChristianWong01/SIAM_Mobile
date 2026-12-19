@@ -110,14 +110,40 @@ class SiamStore extends ChangeNotifier {
     } else {
       _loadSeed();
     }
-    // Permintaan pengguna: setiap kali aplikasi dibuka dari nol, layar yang
-    // muncul pertama adalah layar Masuk - sesi tersimpan tidak dipulihkan
-    // otomatis. Kunci sesi lama dibersihkan agar tidak ada status setengah jalan;
-    // data akademik (nilai, dokumen, presensi, dsb.) tetap dimuat penuh.
-    await _prefs?.remove(_kSessionKey);
     currentUserId = null;
     activeRole = Role.mahasiswa;
     impersonatedDosenId = null;
+    // BR-AUT-04: sesi lokal dipulihkan sampai pengguna memilih Keluar.
+    final savedSession = _prefs?.getString(_kSessionKey);
+    if (savedSession != null && savedSession.isNotEmpty) {
+      final parts = savedSession.split('|');
+      try {
+        if (parts.length == 3) {
+          final user = userById(parts[0]);
+          final role = roleFromName(parts[1]);
+          final impersonatedId = parts[2].isEmpty ? null : parts[2];
+          final impersonatedUser = impersonatedId == null
+              ? null
+              : userById(impersonatedId);
+          final validRole = user != null &&
+              (user.role == role ||
+                  (user.role == Role.mahasiswa &&
+                      role == Role.dosen &&
+                      impersonatedUser?.role == Role.dosen));
+          if (validRole) {
+            currentUserId = user.id;
+            activeRole = role;
+            impersonatedDosenId = impersonatedUser?.id;
+          } else {
+            await _prefs?.remove(_kSessionKey);
+          }
+        } else {
+          await _prefs?.remove(_kSessionKey);
+        }
+      } catch (_) {
+        await _prefs?.remove(_kSessionKey);
+      }
+    }
     notifyListeners();
   }
 
@@ -218,7 +244,7 @@ class SiamStore extends ChangeNotifier {
     currentUserId = null;
     activeRole = Role.mahasiswa;
     impersonatedDosenId = null;
-    _saveSession();
+    _prefs?.remove(_kSessionKey);
     notifyListeners();
   }
 

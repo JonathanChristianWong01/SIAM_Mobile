@@ -23,10 +23,10 @@ class MaterialDetailPage extends StatelessWidget {
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
         pw.Text('SIAM Mobile - Materi Kelas',
-            style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
+            style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
         pw.SizedBox(height: 6),
         pw.Text(m.judul,
-            style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+            style: const pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 10),
         if (m.isi.isNotEmpty) pw.Text(m.isi, style: const pw.TextStyle(fontSize: 12)),
       ],
