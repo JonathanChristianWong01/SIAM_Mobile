@@ -47,7 +47,7 @@ class StatusChip extends StatelessWidget {
   final IconData? icon;
   const StatusChip(this.label, {super.key, required this.color, this.icon});
 
-  StatusChip.fromStatus(String s)
+  StatusChip.fromStatus(String s, {super.key})
       : color = chipColorFor(s),
         icon = null,
         label = s;

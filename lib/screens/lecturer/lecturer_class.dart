@@ -64,7 +64,7 @@ class LecturerClassView extends StatelessWidget {
                     color: scheme.outline,
                     fontWeight: FontWeight.normal)),
           ]),
-          bottom: TabBar(isScrollable: true, tabs: const [
+          bottom: const TabBar(isScrollable: true, tabs: [
             Tab(text: 'Kelas'),
             Tab(text: 'Absensi'),
             Tab(text: 'Tugas'),
@@ -603,7 +603,7 @@ class _IzinMasukList extends StatelessWidget {
               ]),
             ),
           );
-        }).toList(),
+        }),
         if (selesai.isNotEmpty) ...[
           const Divider(height: 20, indent: 16, endIndent: 16),
           ...selesai.map((p) {
@@ -626,7 +626,7 @@ class _IzinMasukList extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 11)),
             );
-          }).toList(),
+          }),
         ],
       ],
     );
@@ -747,7 +747,7 @@ class _BandingMasukList extends StatelessWidget {
               ]),
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -914,7 +914,7 @@ class _NilaiTab extends StatelessWidget {
         ],
       ),
     );
-    if (disimpan != true) return;
+    if (!context.mounted || disimpan != true) return;
     final v = double.tryParse(ctrl.text.replaceAll(',', '.'));
     if (v == null) {
       toast(context, 'Angka tidak valid.', error: true);

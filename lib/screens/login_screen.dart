@@ -1779,7 +1779,7 @@ class RoleBanner extends StatelessWidget {
             dosenMode
                 ? 'Dashboard Dosen aktif — ${store.activeDosen?.nama ?? '-'}'
                 : 'Dashboard Mahasiswa aktif',
-            style: TextStyle(
+            style: const TextStyle(
                 fontSize: 12.5, fontWeight: FontWeight.w600, color: SIAM.ink),
           ),
         ),

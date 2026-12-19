@@ -102,15 +102,15 @@ List<pw.Widget> _kop(SiamStore store, String judul) {
   final u = store.currentUser!;
   return [
     pw.Text('SIAM MOBILE - DOKUMEN AKADEMIK (DEMO)',
-        style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
+        style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
     pw.SizedBox(height: 2),
     pw.Text('UNIVERSITAS CONTOH INDONESIA',
-        style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+        style: const pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
     pw.Text('Fakultas Teknik - Program Studi Informatika',
         style: const pw.TextStyle(fontSize: 10)),
     pw.Divider(thickness: 1),
     pw.SizedBox(height: 2),
-    pw.Text(judul, style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
+    pw.Text(judul, style: const pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
     pw.SizedBox(height: 6),
     pw.Text('Nama  : ${u.nama}'),
     pw.Text('NIM   : ${u.username}'),
@@ -143,7 +143,7 @@ class KrsDocPage extends StatelessWidget {
                 children: [
                   ..._kop(store, 'KARTU RENCANA STUDI (KRS) - ${store.currentSemester ?? '-'}'),
                   pw.TableHelper.fromTextArray(
-                    headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+                    headerStyle: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
                     cellStyle: const pw.TextStyle(fontSize: 9),
                     headers: ['Kode', 'Mata Kuliah', 'SKS', 'Kelas', 'Ruang', 'Dosen', 'Jadwal'],
                     data: krs.map((k) {
@@ -162,16 +162,16 @@ class KrsDocPage extends StatelessWidget {
                   ),
                   pw.SizedBox(height: 10),
                   pw.Text('Total SKS: $totalSks',
-                      style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+                      style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
                   pw.SizedBox(height: 24),
                   pw.Align(
                       alignment: pw.Alignment.centerRight,
                       child: pw.Column(children: [
-                        pw.Text('${formatDatePendek(DateTime.now())}'),
+                        pw.Text(formatDatePendek(DateTime.now())),
                         pw.Text('Mahasiswa'),
                         pw.SizedBox(height: 24),
                         pw.Text(u.nama,
-                            style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+                            style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
                         pw.Text('NIM ${u.username}'),
                       ])),
                 ])));
@@ -203,7 +203,7 @@ class KrsDocPage extends StatelessWidget {
                       style: const TextStyle(fontSize: 11.5)),
                 ),
               );
-            }).toList(),
+            }),
             const SizedBox(height: 8),
             Text('KRS resmi diterbitkan SIAKAD setelah persetujuan dosen '
                 'PA (integrasi WP10).',
@@ -235,7 +235,7 @@ class KhsDocPage extends StatelessWidget {
                 children: [
                   ..._kop(store, 'KARTU HASIL STUDI (KHS) - ${store.currentSemester ?? '-'}'),
                   pw.TableHelper.fromTextArray(
-                    headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+                    headerStyle: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
                     cellStyle: const pw.TextStyle(fontSize: 9),
                     headers: ['Mata Kuliah', 'SKS', 'Nilai'],
                     data: khs
@@ -248,16 +248,16 @@ class KhsDocPage extends StatelessWidget {
                   ),
                   pw.SizedBox(height: 10),
                   pw.Text('IPS (demo): ${store.ips()}',
-                      style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+                      style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
                   pw.SizedBox(height: 24),
                   pw.Align(
                       alignment: pw.Alignment.centerRight,
                       child: pw.Column(children: [
-                        pw.Text('${formatDatePendek(DateTime.now())}'),
+                        pw.Text(formatDatePendek(DateTime.now())),
                         pw.Text('Mahasiswa'),
                         pw.SizedBox(height: 24),
                         pw.Text(u.nama,
-                            style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+                            style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
                         pw.Text('NIM ${u.username}'),
                       ])),
                 ])));

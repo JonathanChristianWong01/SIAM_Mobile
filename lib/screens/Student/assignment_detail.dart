@@ -106,14 +106,14 @@ class AssignmentDetailPage extends StatelessWidget {
             // ---- Status pengajuan (slide 9) ----
             const SectionHeader('Pengajuan saya'),
             if (sub == null)
-              Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              const Card(
+                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding: EdgeInsets.all(14),
                   child: Row(children: [
-                    const Icon(Icons.hourglass_empty, color: Color(0xFF946200)),
-                    const SizedBox(width: 10),
-                    const Expanded(
+                    Icon(Icons.hourglass_empty, color: Color(0xFF946200)),
+                    SizedBox(width: 10),
+                    Expanded(
                       child: Text('Belum ada pengajuan. Minimal satu berkas wajib '
                           'dilampirkan sebelum diserahkan.',
                           style: TextStyle(fontSize: 12.5)),
@@ -143,7 +143,7 @@ class AssignmentDetailPage extends StatelessWidget {
                       ),
                       const Spacer(),
                       if (sub.status == SubmissionStatus.dinilai)
-                        StatusChip('Dinilai', color: const Color(0xFF17795A), icon: Icons.grade)
+                        const StatusChip('Dinilai', color: Color(0xFF17795A), icon: Icons.grade)
                       else
                         const StatusChip('Menunggu penilaian',
                             color: Color(0xFF946200), icon: Icons.hourglass_top),
@@ -211,7 +211,7 @@ class AssignmentDetailPage extends StatelessWidget {
                                 'dibatalkan. Yakin?',
                             confirmLabel: 'Batalkan',
                             danger: true);
-                        if (!ok) return;
+                        if (!ctx.mounted || !ok) return;
                         final err = store.withdrawSubmission(sub.id, u.id);
                         if (err != null) {
                           toast(ctx, err, error: true);
@@ -306,7 +306,7 @@ class AssignmentDetailPage extends StatelessWidget {
                 message: 'Setelah dinilai tidak dapat dibatalkan.',
                 confirmLabel: 'Batalkan',
                 danger: true);
-            if (!ok) return;
+            if (!ctx.mounted || !ok) return;
             final err = store.withdrawSubmission(sub.id, u.id);
             toast(ctx, err ?? 'Pengajuan dibatalkan.', error: err != null);
           },
@@ -356,7 +356,7 @@ class _GroupBreakdown extends StatelessWidget {
             ],
           ]),
         );
-      }).toList(),
+      }),
       Text(
         'Skema dScore: skor = dasar - selisih kontribusi di bawah ideal (slide 14).',
         style: TextStyle(fontSize: 10, color: scheme.outline),

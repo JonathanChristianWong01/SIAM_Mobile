@@ -31,7 +31,7 @@ ColorFilter? colorFilterFor(ScannerFilter f) {
     case ScannerFilter.asli:
       return null;
     case ScannerFilter.dokumen:
-      return ColorFilter.matrix(<double>[
+      return const ColorFilter.matrix(<double>[
         1.12, 0, 0, 0, -18,
         0, 1.12, 0, 0, -18,
         0, 0, 1.12, 0, -18,
@@ -41,7 +41,7 @@ ColorFilter? colorFilterFor(ScannerFilter f) {
       const lum = <double>[
         0.2126, 0.7152, 0.0722, 0, 0,
       ];
-      return ColorFilter.matrix(<double>[
+      return const ColorFilter.matrix(<double>[
         ...lum, 0,
         ...lum, 0,
         ...lum, 0,
@@ -49,7 +49,7 @@ ColorFilter? colorFilterFor(ScannerFilter f) {
       ]);
     case ScannerFilter.hitamPutih:
     // grayscale + kontras tinggi (approximasi threshold di sekitar 128)
-      return ColorFilter.matrix(<double>[
+      return const ColorFilter.matrix(<double>[
         3, 0, 0, 0, -384,
         0, 3, 0, 0, -384,
         0, 0, 3, 0, -384,
@@ -123,9 +123,9 @@ Future<Uint8List> buildScannedPdf(List<({String path, ScannerFilter filter, int 
     // Skala ke lebar A4 dengan rasio terjaga.
     const pageW = 595.28; // A4 dalam point
     const margin = 28.0;
-    final maxW = pageW - margin * 2;
+    const maxW = pageW - margin * 2;
     final ratio = uiImg.height == 0 ? 1.0 : uiImg.width / uiImg.height;
-    final drawW = maxW;
+    const drawW = maxW;
     final drawH = maxW / ratio;
     uiImg.dispose();
     doc.addPage(

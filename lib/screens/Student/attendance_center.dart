@@ -126,7 +126,7 @@ class AttendanceCenterPage extends StatelessWidget {
                       trailing: _RiwayatTrailing(session: r.s, status: a?.status),
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
 
@@ -193,7 +193,7 @@ class AttendanceCenterPage extends StatelessWidget {
                         ]),
                       ),
                     );
-                  }).toList(),
+                  }),
               ],
             ),
 
@@ -248,7 +248,7 @@ class AttendanceCenterPage extends StatelessWidget {
                         ]),
                       ),
                     );
-                  }).toList(),
+                  }),
               ],
             ),
           ]),
@@ -344,7 +344,7 @@ class AttendanceCenterPage extends StatelessWidget {
                     style: const TextStyle(fontSize: 11.5)),
                 onTap: can ? () => Navigator.pop(c, o) : null,
               );
-            }).toList(),
+            }),
           ],
         ),
       ),

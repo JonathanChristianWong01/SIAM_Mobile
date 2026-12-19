@@ -20,32 +20,32 @@ SiamData buildSeedData() {
   final now = DateTime.now();
 
   // ------------------------------------------------------------------ users
-  final mhs1 = AppUser(
+  const mhs1 = AppUser(
       id: 'mhs1', nama: 'Aditya Saputra', username: '2410511001', password: 'mhs123',
       role: Role.mahasiswa, prodi: 'Informatika', semester: '5', kelas: 'A', avatarHue: 210);
-  final mhs2 = AppUser(
+  const mhs2 = AppUser(
       id: 'mhs2', nama: 'Bobby Angkasa', username: '2410511002', password: 'mhs123',
       role: Role.mahasiswa, avatarHue: 150);
-  final mhs3 = AppUser(
+  const mhs3 = AppUser(
       id: 'mhs3', nama: 'Yazid Fadilla', username: '2410511003', password: 'mhs123',
       role: Role.mahasiswa, avatarHue: 30);
-  final mhs4 = AppUser(
+  const mhs4 = AppUser(
       id: 'mhs4', nama: 'Raihan Jeje', username: '2410511004', password: 'mhs123',
       role: Role.mahasiswa, avatarHue: 280);
-  final mhs5 = AppUser(
+  const mhs5 = AppUser(
       id: 'mhs5', nama: 'Abdifa Rahman', username: '2410511005', password: 'mhs123',
       role: Role.mahasiswa, avatarHue: 340);
-  final mhs6 = AppUser(
+  const mhs6 = AppUser(
       id: 'mhs6', nama: 'Nadia Pertiwi', username: '2410511006', password: 'mhs123',
       role: Role.mahasiswa, avatarHue: 190);
 
-  final dos1 = AppUser(
+  const dos1 = AppUser(
       id: 'dos1', nama: 'Dr. Budi Santoso', gelar: 'M.Kom', username: '0001017101',
       password: 'dosen123', role: Role.dosen, nidn: '0001017101', avatarHue: 25);
-  final dos2 = AppUser(
+  const dos2 = AppUser(
       id: 'dos2', nama: 'Siti Aminah', gelar: 'M.T', username: '0002048902',
       password: 'dosen123', role: Role.dosen, nidn: '0002048902', avatarHue: 320);
-  final dos3 = AppUser(
+  const dos3 = AppUser(
       id: 'dos3', nama: 'Andi Wijaya', gelar: 'M.Kom', username: '0003129003',
       password: 'dosen123', role: Role.dosen, nidn: '0003129003', avatarHue: 100);
 
@@ -53,12 +53,12 @@ SiamData buildSeedData() {
   final semuaMhs = [mhs1, mhs2, mhs3, mhs4, mhs5, mhs6];
 
   // ---------------------------------------------------------------- courses
-  final c1 = Course(id: 'c1', kode: 'IF3101', nama: 'Pemrograman Mobile', sks: 3);
-  final c2 = Course(id: 'c2', kode: 'IF3202', nama: 'Basis Data', sks: 3);
-  final c3 = Course(id: 'c3', kode: 'IF3103', nama: 'Pemrograman Web', sks: 3);
-  final c4 = Course(id: 'c4', kode: 'IF3204', nama: 'Kecerdasan Artifisial', sks: 2);
-  final c5 = Course(id: 'c5', kode: 'IF3305', nama: 'Metodologi Penelitian', sks: 2);
-  final c6 = Course(id: 'c6', kode: 'IF3106', nama: 'Kewirausahaan Digital', sks: 2);
+  const c1 = Course(id: 'c1', kode: 'IF3101', nama: 'Pemrograman Mobile', sks: 3);
+  const c2 = Course(id: 'c2', kode: 'IF3202', nama: 'Basis Data', sks: 3);
+  const c3 = Course(id: 'c3', kode: 'IF3103', nama: 'Pemrograman Web', sks: 3);
+  const c4 = Course(id: 'c4', kode: 'IF3204', nama: 'Kecerdasan Artifisial', sks: 2);
+  const c5 = Course(id: 'c5', kode: 'IF3305', nama: 'Metodologi Penelitian', sks: 2);
+  const c6 = Course(id: 'c6', kode: 'IF3106', nama: 'Kewirausahaan Digital', sks: 2);
   d.courses.addAll([c1, c2, c3, c4, c5, c6]);
 
   // ------------------------------------------------------------- classrooms
@@ -300,7 +300,7 @@ SiamData buildSeedData() {
       classroomId: 'k1', refId: 'asg1'));
 
   // Kuis 1 (kelompok): mhs1 40%, mhs2 35%, mhs3 25% -> dasar 90
-  final grp1 = Group(
+  const grp1 = Group(
       id: 'grp1', assignmentId: 'asg4', classroomId: 'k1', nama: 'Kelompok 2',
       leaderId: 'mhs1', memberIds: ['mhs1', 'mhs2', 'mhs3']);
   d.groups.add(grp1);

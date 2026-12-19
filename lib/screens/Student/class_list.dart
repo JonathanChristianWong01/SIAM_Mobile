@@ -90,12 +90,12 @@ class _ClassListPageState extends State<ClassListPage>
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 hintText: 'Cari kelas atau dosen...',
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: Icon(Icons.search),
                 isDense: true,
                 contentPadding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               ),
             ),
           ),
@@ -177,7 +177,7 @@ class _ClassListPageState extends State<ClassListPage>
                                   builder: (_) =>
                                       ClassDetailPage(classroomId: k.id))),
                         );
-                      }).toList(),
+                      }),
                   ],
                 ),
 
@@ -243,7 +243,7 @@ class _ClassListPageState extends State<ClassListPage>
                                         assignmentId: t.a.id))),
                           ),
                         );
-                      }).toList(),
+                      }),
                   ],
                 ),
 
@@ -281,7 +281,7 @@ class _ClassListPageState extends State<ClassListPage>
                             ),
                           ),
                         );
-                      }).toList(),
+                      }),
                   ],
                 ),
               ],

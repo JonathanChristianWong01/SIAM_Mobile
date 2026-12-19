@@ -86,7 +86,7 @@ class FinanceCenterPage extends StatelessWidget {
                               : const Color(0xFF946200)),
                     ),
                   );
-                }).toList(),
+                }),
                 const SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -169,11 +169,11 @@ class _KartuTagihan extends StatelessWidget {
               style: const TextStyle(color: Colors.white70, fontSize: 11.5)),
         ]),
         if (!lunas && DateTime.now().isAfter(bill.jatuhTempo))
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
             child: Text('!! Melewati batas bayar - hubungi BAAK',
                 style: TextStyle(
-                    color: const Color(0xFFFECACA),
+                    color: Color(0xFFFECACA),
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700)),
           ),
@@ -235,11 +235,11 @@ class _EstimasiPembayaranState extends State<_EstimasiPembayaran> {
     final sisa = widget.store.remainingOf(widget.bill.id);
     final scheme = Theme.of(context).colorScheme;
     if (sisa <= 0) {
-      return Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      return const Card(
+        margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(children: const [
+          padding: EdgeInsets.all(14),
+          child: Row(children: [
             Icon(Icons.verified, color: Color(0xFF17795A)),
             SizedBox(width: 10),
             Expanded(
@@ -260,7 +260,7 @@ class _EstimasiPembayaranState extends State<_EstimasiPembayaran> {
               controller: _nominalCtrl,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Nominal pembayaran',
                 helperText: 'Minimal Rp500.000 atau sebesar sisa tagihan',
                 prefixText: 'Rp  ',
@@ -429,9 +429,10 @@ class _NeracaTabState extends State<_NeracaTab> {
         ],
       ),
     );
+    if (!mounted) return;
     if (ok == true) {
       setState(() => _unlocked = true);
-    } else if (ok == false && context.mounted) {
+    } else if (ok == false) {
       if (context.store.neracaLocked) {
         toast(context, 'Password salah 3x. Terkunci 15 detik.', error: true);
       } else {
@@ -449,12 +450,12 @@ class _NeracaTabState extends State<_NeracaTab> {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text('NERACA PEMBAYARAN UKT',
-              style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+              style: const pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
           pw.Text('${u.nama} - NIM ${u.username} - ${u.prodi}',
               style: const pw.TextStyle(fontSize: 10)),
           pw.SizedBox(height: 12),
           pw.TableHelper.fromTextArray(
-            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+            headerStyle: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
             cellStyle: const pw.TextStyle(fontSize: 9),
             headers: ['Semester', 'Periode', 'Tagihan', 'Dibayar', 'Sisa', 'Status'],
             data: bills
@@ -469,7 +470,7 @@ class _NeracaTabState extends State<_NeracaTab> {
                 .toList(),
           ),
           pw.SizedBox(height: 16),
-          pw.Text('NOTA PEMBAYARAN', style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+          pw.Text('NOTA PEMBAYARAN', style: const pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
           ...store.paymentsOf(u.id).map((p) => pw.Bullet(
               text: '${formatDatePendek(p.waktu)} - ${p.noNota} - '
@@ -615,14 +616,14 @@ class _NeracaTabState extends State<_NeracaTab> {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text('NOTA PEMBAYARAN - SIAM MOBILE',
-              style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
+              style: const pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 8),
           pw.Text('No. Nota : ${p.noNota}'),
           pw.Text('Tanggal  : ${formatDatePanjang(p.waktu)}'),
           pw.Text('Metode   : ${paymentMethodLabel(p.metode)}'),
           pw.Text('Kode     : ${p.kodeBayar}'),
           pw.Text('Nominal  : ${formatRupiah(p.nominal)}',
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+              style: const pw.TextStyle(fontWeight: pw.FontWeight.bold)),
         ])));
     final bytes = await doc.save();
     await Printing.layoutPdf(onLayout: (format) => bytes, name: 'Nota_${p.noNota}.pdf');
