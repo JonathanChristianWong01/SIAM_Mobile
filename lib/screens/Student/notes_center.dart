@@ -146,10 +146,13 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
   Duration _recDur = Duration.zero;
   Timer? _recTimer;
   bool _playing = false;
+  bool _initialized = false;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     final store = context.store;
     _note = widget.note.studentId.isEmpty
         ? Note(
@@ -357,6 +360,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
             Expanded(
               child: DropdownButtonFormField<String>(
                 initialValue: _note.classroomId.isEmpty ? null : _note.classroomId,
+                isExpanded: true,
                 isDense: true,
                 decoration: const InputDecoration(labelText: 'Mata kuliah'),
                 items: kelas
@@ -383,6 +387,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
                 initialValue: materi.any((m) => m.id == _note.materiId)
                     ? _note.materiId
                     : null,
+                isExpanded: true,
                 isDense: true,
                 decoration: const InputDecoration(labelText: 'Materi'),
                 items: materi
@@ -435,9 +440,14 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
                       const Icon(Icons.fiber_manual_record,
                           color: Color(0xFFBC3B2E), size: 18),
                       const SizedBox(width: 8),
-                      Text(
+                      Expanded(
+                        child: Text(
                           'Merekam... ${_recDur.inMinutes.toString().padLeft(2, '0')}:${( _recDur.inSeconds % 60).toString().padLeft(2, '0')}',
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ]),
                   )
                 else
@@ -689,34 +699,41 @@ class _DrawingPageState extends State<DrawingPage> {
         Container(
           color: const Color(0xFFF3F4F6),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(children: [
-            ..._colors.map((c) => GestureDetector(
-              onTap: () => setState(() => _color = c),
-              child: Container(
-                margin: const EdgeInsets.only(right: 8),
-                width: 26,
-                height: 26,
-                decoration: BoxDecoration(
-                  color: c,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: _color == c ? Colors.black : Colors.transparent,
-                      width: 2.5),
-                ),
-              ),
-            )),
-            const Spacer(),
-            IconButton(
-                onPressed: () => setState(
-                        () => _width = _width == 4 ? 10 : (_width == 10 ? 2 : 4)),
-                icon: const Icon(Icons.line_weight),
-                tooltip: 'Ketebalan garis'),
-            IconButton(onPressed: _undo, icon: const Icon(Icons.undo), tooltip: 'Urungkan'),
-            IconButton(
-                onPressed: _clear,
-                icon: const Icon(Icons.layers_clear),
-                tooltip: 'Bersihkan'),
-          ]),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                ..._colors.map((c) => GestureDetector(
+                  onTap: () => setState(() => _color = c),
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 8),
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      color: c,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: _color == c ? Colors.black : Colors.transparent,
+                          width: 2.5),
+                    ),
+                  ),
+                )),
+              ]),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                    onPressed: () => setState(
+                            () => _width = _width == 4 ? 10 : (_width == 10 ? 2 : 4)),
+                    icon: const Icon(Icons.line_weight),
+                    tooltip: 'Ketebalan garis'),
+                IconButton(onPressed: _undo, icon: const Icon(Icons.undo), tooltip: 'Urungkan'),
+                IconButton(
+                    onPressed: _clear,
+                    icon: const Icon(Icons.layers_clear),
+                    tooltip: 'Bersihkan'),
+              ]),
+            ],
+          ),
         ),
         Expanded(
           child: GestureDetector(
